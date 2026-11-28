@@ -176,24 +176,24 @@ class RisCitationParser(object):
                 aList.append(tList[0] + ",")
                 xList = tList[1].split(" ")
                 aList.extend(xList)
+            # For DAOTHER-11151
+            elif len(tList) == 1:
+                aList = [ tList[0] ]
             else:
                 return
             #
         #
-        found = False
         cif_author = aList[0] + " "
         for val in aList[1:]:
             if not val:
                 continue
             #
-            found = True
             initList = val.split("-")
             for init in initList:
                 cif_author += init[0:1].upper() + "."
             #
         #
-        if not found:
-            return
+        cif_author = cif_author.strip()
         #
         if "author" in self.__convertedCitationData:
             self.__convertedCitationData["author"].append({"name": cif_author, "orcid": ""})
