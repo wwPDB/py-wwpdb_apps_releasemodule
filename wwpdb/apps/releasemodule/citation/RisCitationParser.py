@@ -178,7 +178,7 @@ class RisCitationParser(object):
                 aList.extend(xList)
             # For DAOTHER-11151
             elif len(tList) == 1:
-                aList = [ tList[0] ]
+                aList = [tList[0]]
             else:
                 return
             #
