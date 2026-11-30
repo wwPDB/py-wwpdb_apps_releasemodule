@@ -1077,7 +1077,11 @@ class FetchResultParser(object):
                 authorListString += ','
             #
             authorListString += initialWithDot + lastName
-            authorListArray.append({"name": lastName + ", " + initialWithDot, "orcid": orcid})
+            if initialWithDot != '':
+                authorListArray.append({"name": lastName + ", " + initialWithDot, "orcid": orcid})
+            else:
+                authorListArray.append({"name": lastName, "orcid": orcid})
+            #
         #
         if authorListString:
             info['author'] = authorListString
