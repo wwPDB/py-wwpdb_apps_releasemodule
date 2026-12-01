@@ -1026,8 +1026,7 @@ class FetchResultParser(object):
         authorListString = ''
         authorListArray = []
         for node in childNodes:
-            if node.nodeType != node.ELEMENT_NODE or \
-                    node.tagName != 'Author':
+            if (node.nodeType != node.ELEMENT_NODE) or (node.tagName != 'Author'):
                 continue
             #
             initial = ''
@@ -1038,7 +1037,7 @@ class FetchResultParser(object):
                 if childnode.nodeType != childnode.ELEMENT_NODE:
                     continue
                 #
-                if childnode.tagName == 'LastName':
+                if (childnode.tagName == 'LastName') or (childnode.tagName == 'CollectiveName'):
                     lastName = self._processNodes(childnode.childNodes, False)
                 elif childnode.tagName == 'Initials':
                     initial = self._processNodes(childnode.childNodes, False)
